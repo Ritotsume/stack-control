@@ -1,0 +1,76 @@
+Screen { layout: vertical; }
+
+#body { height: 1fr; }
+
+/* ---- coluna da esquerda: metade sistemas, metade detalhes ---- */
+#leftcol { width: 42; }
+
+#left {
+    height: 1fr;
+    border: round $primary;
+    border-title-color: $text;
+    padding: 0 1;
+}
+#filter { margin: 0; height: 3; }
+/* a lista ocupa o espaço da metade e rola dentro dele */
+#systems {
+    border: none;
+    padding: 0;
+    background: transparent;
+    height: 1fr;
+    scrollbar-size-vertical: 1;
+}
+/* linha em branco entre a lista e a legenda; a legenda não rola junto */
+#legend { height: 2; margin-top: 1; color: $text-muted; }
+
+#details {
+    height: 1fr;
+    border: round $panel-lighten-2;
+    border-title-color: $text;
+    padding: 0;
+}
+#details TabbedContent { height: 1fr; }
+#details ContentSwitcher { height: 1fr; }
+#details TabPane { height: 1fr; padding: 0 1; }
+/* cada tabela usa a altura da aba e rola; a dica fica embaixo, fixa */
+#details DataTable {
+    height: 1fr;
+    overflow-x: hidden;
+    scrollbar-size-vertical: 1;
+}
+.tab-hint { height: auto; margin-top: 1; color: $text-muted; }
+
+/* ---- coluna da direita ---- */
+#right { width: 1fr; }
+
+.panel {
+    border: round $panel-lighten-2;
+    border-title-color: $text;
+    padding: 0 1;
+}
+.panel:focus-within { border: round $primary; }
+
+#services { height: auto; }
+#env { height: auto; }
+#logs { height: 1fr; min-height: 6; }
+
+DataTable { background: transparent; height: auto; }
+/* tabelas grandes rolam dentro do painel em vez de empurrar os logs */
+#svc-table { max-height: 13; scrollbar-size-vertical: 1; }
+#env-table { max-height: 7; scrollbar-size-vertical: 1; }
+#svc-hint, #env-hint { height: auto; color: $text-muted; }
+
+RichLog {
+    background: transparent;
+    overflow-x: hidden;
+    scrollbar-size-vertical: 1;
+}
+
+/* destaque legível: cores do texto continuam visíveis sobre a seleção */
+#systems > .option-list--option-highlighted {
+    background: $primary 25%;
+    text-style: bold;
+}
+#systems:focus > .option-list--option-highlighted {
+    background: $primary 40%;
+}
